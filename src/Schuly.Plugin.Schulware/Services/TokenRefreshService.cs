@@ -1,3 +1,4 @@
+using Schuly.Plugin.Shared;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Logging;
 using Schuly.Plugin.Abstractions;

@@ -4,15 +4,6 @@ namespace Schuly.Plugin.Schulware.Infrastructure
 {
     internal static class JsonBag
     {
-        public static Dictionary<string, object> ParseObject(string json)
-        {
-            using var doc = System.Text.Json.JsonDocument.Parse(json);
-            var dict = new Dictionary<string, object>();
-            foreach (var prop in doc.RootElement.EnumerateObject())
-                dict[prop.Name] = Convert(prop.Value);
-            return dict;
-        }
-
         /// <summary>
         /// Serialize a Kiota <c>AdditionalData</c> bag back to a JSON object string.
         /// Values deserialized by Kiota are <see cref="UntypedNode"/> instances

@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Schuly.Plugin.Abstractions;
 using Schuly.Plugin.OdaOrg.Data;
-using Schuly.Plugin.OdaOrg.Infrastructure;
 
 namespace Schuly.Plugin.OdaOrg.Services
 {

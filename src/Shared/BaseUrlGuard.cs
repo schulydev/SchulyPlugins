@@ -1,18 +1,18 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Schuly.Plugin.Schulware.Infrastructure
+namespace Schuly.Plugin.Shared
 {
     /// <summary>
     /// Strict allow-list for caller- or account-supplied school portal URLs. <see cref="IsAllowed"/> is the cheap
     /// synchronous pre-check on the URL string; <see cref="IsPublicAddress"/> is the connect-time check used by
     /// <see cref="GuardedHttp"/> on every resolved address.
     /// </summary>
-    public static class BaseUrlGuard
+    internal static class BaseUrlGuard
     {
         private static readonly string[] BlockedSuffixes = [".localhost", ".local", ".internal", ".lan", ".home.arpa"];
 
-        /// <summary>https only, no userinfo, port 443, a multi-label DSchulware name (no IP literals, no single-label/Docker names).</summary>
+        /// <summary>https only, no userinfo, port 443, a multi-label DNS name (no IP literals, no single-label/Docker names).</summary>
         public static bool IsAllowed(string? url)
         {
             if (string.IsNullOrWhiteSpace(url)) return false;

@@ -4,7 +4,6 @@ using Schuly.Plugin.Abstractions;
 using Schuly.Plugin.Schulware.Client;
 using Schuly.Plugin.Schulware.Client.Models;
 using Schuly.Plugin.Schulware.Data;
-using Schuly.Plugin.Shared;
 
 namespace Schuly.Plugin.Schulware.Services
 {
