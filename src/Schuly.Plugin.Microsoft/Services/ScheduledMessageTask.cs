@@ -2,7 +2,6 @@ using System.Net;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Schuly.Plugin.Abstractions;
-using Schuly.Plugin.Microsoft.Infrastructure;
 
 namespace Schuly.Plugin.Microsoft.Services
 {

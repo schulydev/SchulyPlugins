@@ -1,14 +1,14 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Schuly.Plugin.Schulware.Infrastructure
+namespace Schuly.Plugin.Shared
 {
     /// <summary>
     /// Builds <see cref="HttpClient"/>s for requests to a caller- or account-supplied school URL. The handler resolves the host
-    /// itself, refuses to connect if ANY resolved address is non-public, and connects to the vetted address (so DSchulware rebinding between
+    /// itself, refuses to connect if ANY resolved address is non-public, and connects to the vetted address (so DNS rebinding between
     /// check and connect cannot swap it). Redirects are never followed automatically and no proxy is used.
     /// </summary>
-    public static class GuardedHttp
+    internal static class GuardedHttp
     {
         public static HttpClient Create(CookieContainer? cookies = null, int timeoutSeconds = 20)
         {
