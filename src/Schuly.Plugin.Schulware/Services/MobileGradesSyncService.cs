@@ -34,6 +34,7 @@ namespace Schuly.Plugin.Schulware.Services
                 records.Add(new GradeRecord(ExternalIds.Of(course ?? subject, examName), subject, examName, (decimal)mark, (decimal)(grade.Weight ?? 1), date)
                 {
                     ClassAverage = grade.ClassGrade is { } average ? Math.Round((decimal)average, 3) : null,
+                    ClassNames = CourseCodes.ClassNames(course),
                 });
             }
 
