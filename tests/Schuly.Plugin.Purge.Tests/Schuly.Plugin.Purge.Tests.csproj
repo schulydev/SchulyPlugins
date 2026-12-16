@@ -14,6 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Schuly.Plugin.Moodle\Schuly.Plugin.Moodle.csproj" />
     <ProjectReference Include="..\..\src\Schuly.Plugin.OdaOrg\Schuly.Plugin.OdaOrg.csproj" />
     <ProjectReference Include="..\..\src\Schuly.Plugin.Schulware\Schuly.Plugin.Schulware.csproj" />
   </ItemGroup>
