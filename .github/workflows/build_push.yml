@@ -72,6 +72,9 @@ jobs:
         run: dotnet publish '${{ matrix.csproj }}' -c Release -o ./out
 
       - name: Stage DLL + dependency zip + per-plugin metadata
+        env:
+          PLUGIN_DESCRIPTION: ${{ steps.meta.outputs.desc }}
+          PLUGIN_AUTHORS: ${{ steps.meta.outputs.authors }}
         run: |
           mkdir -p staging/dll
           name='${{ steps.meta.outputs.name }}'
@@ -112,8 +115,8 @@ jobs:
             --arg dll "$dll_name" \
             --arg deps "$deps_name" \
             --arg version "$version" \
-            --arg description '${{ steps.meta.outputs.desc }}' \
-            --arg authors '${{ steps.meta.outputs.authors }}' \
+            --arg description "$PLUGIN_DESCRIPTION" \
+            --arg authors "$PLUGIN_AUTHORS" \
             --arg contract "$contract" \
             --arg sha256 "$(sha256sum "staging/dll/${dll_name}" | cut -d' ' -f1)" \
             --arg depsSha256 "$(sha256sum "staging/dll/${deps_name}" | cut -d' ' -f1)" \
