@@ -1,0 +1,18 @@
+# Moodle plugin runtime config, exposed to the plugin via PluginServiceContext.Configuration.
+
+Moodle:
+  # The Moodle sites users may link. Only these are offered and contacted.
+  # SignIn: Microsoft for sites whose login is Microsoft (needs MicrosoftApi below), Password for a Moodle login form.
+  Instances: []
+  #  - Url: https://lms.example.ch
+  #    Name: School LMS
+  #    SignIn: Microsoft
+  #  - Url: https://moodle.example.ch
+  #    Name: School Moodle
+  #    SignIn: Password
+
+MicrosoftApi:
+  # SchulyMicrosoft, which turns the user's linked Microsoft session into a Moodle token.
+  BaseUrl: http://localhost:8010
+  # Must match SchulyMicrosoft's SCHULY_SERVICE_KEY (the same key the Microsoft plugin uses).
+  # ServiceKey:
